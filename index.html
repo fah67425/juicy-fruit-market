@@ -27,23 +27,32 @@
                 <div class="shopitem">
                     <h3>apple</h3>
                     <p>price: 10 coins</p>
-                    <p>plant it on your land</p>
-                    <button id="buyapple" class="buybtn" onclick="buyitem('apple')">buy now</button>
+                    <p>get a huge profit after resell it</p>
+                    <button class="buybtn" onclick="buyitem('apple')">buy now</button>
                 </div>
 
                 <div class="shopitem">
-                    <h3>shopitem</h3>
-                    <p>price: </p>
-                    <p>item desc</p>
-                    <button id="buy2" class="buybtn">buy now</button>
+                    <h3>orange</h3>
+                    <p>price: 25 coins</p>
+                    <p>bigger resell value?</p>
+                    <button class="buybtn" onclick="buyitem('orange')">buy now</button>
                 </div>
 
                 <div class="shopitem">
-                    <h3>shopitem</h3>
-                    <p>price: </p>
-                    <p>item desc</p>
-                    <button id="buy3" class="buybtn">buy now</button>
+                    <h3>upgrade1: higher selling profit</h3>
+                    <p>price: 50</p>
+                    <p>selling reward will increased by 30%</p>
+                    <button class="buybtn" onclick="buyitem('upgrade1')">buy now</button>
                 </div>
+
+                <div class="shopitem">
+                    <h3>upgrade2: +3 inventory slot</h3>
+                    <p>price: 40</p>
+                    <p>inventory limit will be 12</p>
+                    <button class="buybtn" onclick="buyitem('upgrade2')">buy now</button>
+                </div>
+
+                <p id="shopmessage">what do you want to buy?</p>
             </div>
 
             <div id="profile">
@@ -64,7 +73,7 @@
                 </div>
 
                 <div id="trader">
-                    <p>welcome! what would you want to trade today?</p>
+                    <p id="tradeshopmessage">welcome! what would you want to trade today?</p>
                 </div>
 
                 <div id="profile2">
@@ -83,8 +92,6 @@
                     <div class="inventoryitem"><h3 id="item28">8. no item</h3> <button class="sellbtn" id="sell8" onclick="sellitem(8)">SELL ITEM</button></div>
                     <div class="inventoryitem"><h3 id="item29">9. no item</h3> <button class="sellbtn" id="sell9" onclick="sellitem(9)">SELL ITEM</button></div>
                 </div>
-
-                <div id="youinsideatradeshop"></div>
             </div>
 
             <div id="inventory">

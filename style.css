@@ -27,13 +27,18 @@ header {
     font-family: Sans-serif;
 }
 
+.menubtn:hover {
+    cursor: pointer;
+    background: rgb(56, 202, 56);
+}
+
 #shop {
     background: lightblue;
     border-radius: 18px;
-    width: 80%;
+    width: 90%;
     height: 500px;
     position: fixed;
-    margin-left: 8%;
+    margin-left: 4%;
     display: none;
     flex-direction: row;
     gap: 20px;
@@ -56,8 +61,8 @@ header {
 }
 
 .shopitem {
-    margin-left: 10%;
-    margin-right: 10%;
+    margin-left: 2%;
+    margin-right: 2%;
     background: lightcyan;
     border-radius: 16px;
     border: 3px solid blue;
@@ -65,6 +70,7 @@ header {
     width: 200px;
     height: 210px;
     color: darkgreen;
+    font-family: Tahoma;
 }
 
 #back {
@@ -72,12 +78,18 @@ header {
     height: 40px;
     padding: 4px 8px;
     position: fixed;
-    top: 26%;
-    left: 9%;
+    top: 25%;
+    left: 5.5%;
     border-radius: 14px;
     border: 2px solid green;
     font-size: 20px;
     font-weight: bold;
+    transition: 0.3s;
+}
+
+#back:hover {
+    cursor: pointer;
+    transform: scale(1.05);
 }
 
 #inventory {
@@ -125,6 +137,13 @@ header {
     border-radius: 15px;
     background: darkkhaki;
     outline: 3px solid blue;
+    transition: 0.3s;
+}
+
+.trbtn:hover {
+    background: yellow;
+    cursor: pointer;
+    transform: scale(1.07);
 }
 
 #back2 {
@@ -137,11 +156,18 @@ header {
     border: 2px solid white;
 }
 
+#back2:hover {
+    cursor: pointer;
+    background: white;
+    color: black;
+}
+
 #inventory2 {
     position: fixed;
     top: 190px;
     display: none;
-    left: 130px;
+    left: 140px;
+    font-family: Tahoma;
 }
 
 .inventoryitem {
@@ -160,6 +186,7 @@ header {
     top: 70px;
     left: 150px;
     display: none;
+    font-family: Tahoma;
 }
 
 .buybtn {
@@ -211,4 +238,14 @@ header {
 .iv {
     display: flex;
     gap: 20px;
+}
+
+#shopmessage {
+    position: absolute;
+    bottom: 10%;
+    left: 34.5%;
+    color: black;
+    font-size: 20px;
+    text-align: center;
+    font-family: Courier;
 }
