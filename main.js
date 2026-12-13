@@ -6,6 +6,16 @@ let appleowned = false;
 let inventorylimit = 9;
 let totalitem = 0;
 let rewardupgrade = false;
+let totalapple = 0;
+let upgrade2bought = false;
+let task2started = false;
+let task3started = false;
+let task4started = false;
+let task5started = false;
+let task6started = false;
+let task7started = false;
+let task8started = false;
+let task9started = false;
 let slots = [null, null, null, null, null, null, null, null, null]
 
 function openshop() {
@@ -38,7 +48,7 @@ function openinventory() {
 
 function buyitem(item) {
     if (item === "apple") {
-        if (totalitem > inventorylimit) {
+        if (totalitem >= inventorylimit) {
             alert("inventory limit reached (" + inventorylimit + " item)");
             document.getElementById("shopmessage").textContent = "cannot buy item! (inventory limit reached)";
             setTimeout(function() {
@@ -54,11 +64,22 @@ function buyitem(item) {
             }, 1500);
             return;
         }
-
         let slot = slots.indexOf(null);
         coins -= 10;
         totalitem += 1;
+        totalapple += 1;
         slots[slot] = "apple";
+
+        if (task3started && !task4started && totalapple === 4) {
+            newtask("sell all the apples");
+            task4started = true;
+        }
+
+        if (!task6started && task5started) {
+            newtask("sell the apple");
+            task6started = true;
+        }
+
         updateslot(slot + 1);
         updatecoin();
         document.getElementById("shopmessage").textContent = "you bought apple for 10 coins!";
@@ -68,7 +89,7 @@ function buyitem(item) {
     }
 
     else if (item === "orange") {
-        if (totalitem > inventorylimit) {
+        if (totalitem >= inventorylimit) {
             alert("inventory limit reached (" + inventorylimit + " item)");
             document.getElementById("shopmessage").textContent = "cannot buy item! (inventory limit reached)";
             setTimeout(function() {
@@ -78,11 +99,16 @@ function buyitem(item) {
         }
         if (coins < 25) {
             alert("not enought coins!");
-            document.getElementById("shopmessage").textContent = "cannot buy item! (not enough coin)";
+            document.getElementById("shopmessage").textContent = "cannot buy item! (not enough coins)";
             setTimeout(function() {
                 document.getElementById("shopmessage").textContent = "what you want to buy?";
             }, 1500);
             return;
+        }
+
+        if (!task2started) {
+            newtask("sell the orange");
+            task2started = true;
         }
 
         let slot = slots.indexOf(null);
@@ -91,7 +117,7 @@ function buyitem(item) {
         slots[slot] = "orange";
         updateslot(slot + 1);
         updatecoin();
-        document.getElementById("shopmessage").textContent = "you bought orange for 20 coins!";
+        document.getElementById("shopmessage").textContent = "you bought orange for 25 coins!";
         setTimeout(function() {
             document.getElementById("shopmessage").textContent = "what do you want to buy?";
         }, 1500);
@@ -100,6 +126,15 @@ function buyitem(item) {
     else if (item === "upgrade1") {
         if (coins < 50) {
             alert("not enough coins!");
+            document.getElementById("shopmessage").textContent = "cannot buy item (not enough coins)";
+            setTimeout(function() {
+                document.getElementById("shopmessage").textContent = "what do you want to buy?";
+            }, 1500);
+            return;
+        }
+
+        if (rewardupgrade) {
+            alert("already bought upgrade 1!");
             return;
         }
 
@@ -110,18 +145,57 @@ function buyitem(item) {
         setTimeout(function() {
             document.getElementById("shopmessage").textContent = "what do you want to buy?";
         }, 1500);
+        document.getElementById("buyupgrade1").disabled = true;
     }
 
-    else if (item === "upgrade2") {
-        if (coins < 40) {
+    else if (item === "gold") {
+        if (coins < 1000) {
             alert("not enough coins!");
+            document.getElementById("shopmessage").textContent = "cannot buy item (not enough coins)";
+            setTimeout(function() {
+                document.getElementById("shopmessage").textContent = "what do you want to buy?";
+            }, 1500);
             return;
         }
 
-        coins -= 50;
-        inventorylimit += 3;
+        coins -= 1000;
         updatecoin();
-        document.getElementById("shopmessage").textContent = "you bought upgrade 2 for 40 coins!";
+        document.getElementById("goldscreen").style.display = "block";
+        document.getElementById("rmatgold").style.display = "none";
+        document.body.style.background = "gold";
+    }
+
+    else if (item === "watermelon") {
+        if (coins < 90) {
+            alert("not enough coins!");
+            document.getElementById("shopmessage").textContent = "cannot buy item! (not enough coins)";
+            setTimeout(function() {
+                document.getElementById("shopmessage").textContent = "what do you want to buy?";
+            }, 1500);
+            return;
+        }
+
+        if (totalitem >= inventorylimit) {
+            alert("inventory limit reached! (" + inventorylimit + " item)");
+            document.getElementById("shopmessage").textContent = "cannot buy item! (inventory limit reached)";
+            setTimeout(function() {
+                document.getElementById("shopmessage").textContent = "what do you want to buy?";
+            }, 1500);
+            return;
+        }
+
+        if (task7started && !task8started) {
+            newtask("sell the watermelon");
+            task8started = true;
+        }
+
+        coins -= 90;
+        totalitem += 1;
+        let slot = slots.indexOf(null);
+        slots[slot] = "watermelon";
+        updateslot(slot + 1);
+        updatecoin();
+        document.getElementById("shopmessage").textContent = "you bought watermelon for 90 coins!";
         setTimeout(function() {
             document.getElementById("shopmessage").textContent = "what do you want to buy?";
         }, 1500);
@@ -188,10 +262,21 @@ function sellitem(number) {
     if (slots[number - 1] === "apple") {
         slots[number - 1] = null;
         totalitem -= 1;
+        totalapple -= 1;
         let reward = 20;
         if (rewardupgrade) {
             reward += 6;
         }
+        if (task4started && !task5started && totalapple === 0) {
+            newtask("buy 1 apple");
+            task5started = true;
+        }
+
+        if (task6started && !task7started) {
+            newtask("buy a watermelon");
+            task7started = true;
+        }
+
         coins += reward;
         updateslot(number);
         updatecoin();
@@ -208,16 +293,70 @@ function sellitem(number) {
         if (rewardupgrade) {
             reward += 12;
         }
+        if (!task3started && task2started) {
+            newtask("buy 4 apples");
+            task3started = true;
+        }
         coins += reward;
         updateslot(number);
         updatecoin();
         document.getElementById("tradeshopmessage").textContent = "traded orange for " + reward + " coins";
         setTimeout(function() {
-            document.getElementById("tradeshopmessage").textContent = "welcome! what would you want to trade?"
+            document.getElementById("tradeshopmessage").textContent = "welcome! what would you want to trade?";
+        }, 1500);
+    }
+
+    else if (slots[number - 1] === "watermelon") {
+        slots[number - 1] = null;
+        totalitem -= 1;
+        let reward = 200;
+        if (rewardupgrade) {
+            reward += 60;
+        }
+
+        if (task8started && !task9started) {
+            task9started = true;
+            newtask("buy another watermelon and sell it untill you reach 1000 coins");
+        }
+
+        if (task9started && coins >= 1000) {
+            newtask("buy a gold and you finished the game!");
+        }
+
+        coins += reward;
+        updateslot(number);
+        updatecoin();
+        document.getElementById("tradeshopmessage").textContent = "traded orange for " + reward + " coins";
+        setTimeout(function() {
+            document.getElementById("tradeshopmessage").textContent = "welcome! what would you want to trade?";
         }, 1500);
     }
 }
 
-for (let i = 1; i <= 9; i++) {
+for (let i = 1; i <= 12; i++) {
     updateslot(i);
+}
+
+function newtask(text) {
+    document.getElementById("task").textContent = text;
+    document.getElementById("tipsdashboard").style.background = "green";
+    setTimeout(function() {
+        document.getElementById("tipsdashboard").style.background = "lightskyblue";
+    }, 500);
+    setTimeout(function() {
+        document.getElementById("tipsdashboard").style.background = "red";
+    }, 1000);
+    setTimeout(function() {
+        document.getElementById("tipsdashboard").style.background = "lightskyblue";
+    }, 1500);
+}
+
+function closetips() {
+    document.getElementById("tipsdashboard").style.display = "none";
+    document.getElementById("tipsbutton").style.display = "block";
+}
+
+function opentips() {
+    document.getElementById("tipsdashboard").style.display = "block";
+    document.getElementById("tipsbutton").style.display = "none";
 }

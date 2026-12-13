@@ -4,65 +4,100 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
         <title>fruit market</title>
     </head>
     <body>
-        <div id="landing">
-            <header>
-                <h1>welcome to the fruit market</h1>
-            </header>
+        <div id="rmatgold">
+            <div id="landing">
+                <header>
+                    <h1>welcome to the fruit market</h1>
+                </header>
 
-            <div id="side">
-                <button class="menubtn" onclick="openshop()">shop</button>
-                <button class="menubtn" onclick="opentradetab()">trade item</button>
-                <button class="menubtn" onclick="openprofile()">profile</button>
-                <button class="menubtn" onclick="openinventory()">inventory</button>
-                
-            </div>
-        </div>
+                <div id="side">
+                    <button class="menubtn" onclick="openshop()">shop</button>
+                    <button class="menubtn" onclick="opentradetab()">trade item</button>
+                    <button class="menubtn" onclick="openprofile()">profile</button>
+                    <button class="menubtn" onclick="openinventory()">inventory</button>
+                    
+                </div>
+            
 
-            <div id="shop">
-                <button id="back" onclick="closeshop()">&larr;</button>
+                <div id="shop">
+                    <button id="back" onclick="closeshop()">&larr;</button>
 
-                <div class="shopitem">
-                    <h3>apple</h3>
-                    <p>price: 10 coins</p>
-                    <p>get a huge profit after resell it</p>
-                    <button class="buybtn" onclick="buyitem('apple')">buy now</button>
+                    <div class="shopitem">
+                        <h3>apple</h3>
+                        <p>price: 10 coins</p>
+                        <p>get a huge profit after resell it</p>
+                        <button class="buybtn" onclick="buyitem('apple')">buy now</button>
+                    </div>
+
+                    <div class="shopitem">
+                        <h3>orange</h3>
+                        <p>price: 25 coins</p>
+                        <p>bigger resell value?</p>
+                        <button class="buybtn" onclick="buyitem('orange')">buy now</button>
+                    </div>
+
+                    <div class="shopitem">
+                        <h3>watermelon</h3>
+                        <p>price: 90 coins</p>
+                        <p>will be a millionare after selling i guess</p>
+                        <button class="buybtn" onclick="buyitem('watermelon')">buy now</button>
+                    </div>
+
+                    <div class="shopitem">
+                        <h3>upgrade1: higher selling profit</h3>
+                        <p>price: 50</p>
+                        <p>selling reward will increased by 30%</p>
+                        <button class="buybtn" id="buyupgrade1" onclick="buyitem('upgrade1')">buy now</button>
+                    </div>
+
+                    <div class="shopitem">
+                        <h3>GOLD</h3>
+                        <p>price: 1000</p>
+                        <p>the end of the game (also objective of this game)</p>
+                        <button class="buybtn" id="buyupgrade2" onclick="buyitem('gold')">buy now</button>
+                    </div>
+
+                    <p id="shopmessage">what do you want to buy?</p>
                 </div>
 
-                <div class="shopitem">
-                    <h3>orange</h3>
-                    <p>price: 25 coins</p>
-                    <p>bigger resell value?</p>
-                    <button class="buybtn" onclick="buyitem('orange')">buy now</button>
+                <div id="profile">
+                    <p>coins: <span id="coins">25</span></p>
+                    <p>location: local market</p>
                 </div>
 
-                <div class="shopitem">
-                    <h3>upgrade1: higher selling profit</h3>
-                    <p>price: 50</p>
-                    <p>selling reward will increased by 30%</p>
-                    <button class="buybtn" onclick="buyitem('upgrade1')">buy now</button>
+                <div id="inventory">
+                    <div class="iv">
+                        <p id="item1">no item</p>
+                        <p id="item2"></p>
+                        <p id="item3"></p>
+                    </div>
+                    <div class="iv">
+                        <p id="item4">no item</p>
+                        <p id="item5"></p>
+                        <p id="item6"></p>
+                    </div>
+                    <div class="iv">
+                        <p id="item7">no item</p>
+                        <p id="item8"></p>
+                        <p id="item9"></p>
+                    </div>
+
+                    <div class="iv" id="up1">
+                        <p id="item10">no item</p>
+                        <p id="item11"></p>
+                        <p id="item12"></p>
+                    </div>
                 </div>
 
-                <div class="shopitem">
-                    <h3>upgrade2: +3 inventory slot</h3>
-                    <p>price: 40</p>
-                    <p>inventory limit will be 12</p>
-                    <button class="buybtn" onclick="buyitem('upgrade2')">buy now</button>
-                </div>
-
-                <p id="shopmessage">what do you want to buy?</p>
-            </div>
-
-            <div id="profile">
-                <p>coins: <span id="coins">25</span></p>
-                <p>location: local market</p>
             </div>
 
             <div id="tradeshop">
                 <button id="back2" onclick="closetradetab()">&larr;</button>
-                
+                    
                 <header>
                     <h1>TRADE SHOP</h1>
                 </header>
@@ -91,26 +126,26 @@
                     <div class="inventoryitem"><h3 id="item27">7. no item</h3> <button class="sellbtn" id="sell7" onclick="sellitem(7)">SELL ITEM</button></div>
                     <div class="inventoryitem"><h3 id="item28">8. no item</h3> <button class="sellbtn" id="sell8" onclick="sellitem(8)">SELL ITEM</button></div>
                     <div class="inventoryitem"><h3 id="item29">9. no item</h3> <button class="sellbtn" id="sell9" onclick="sellitem(9)">SELL ITEM</button></div>
+                    <div class="inventoryitem" id="up2"><h3 id="item210">10. no item</h3> <button class="sellbtn" id="sell10" onclick="sellitem(10)">SELL ITEM</button></div>
+                    <div class="inventoryitem" id="up3"><h3 id="item211">11. no item</h3> <button class="sellbtn" id="sell11" onclick="sellitem(11)">SELL ITEM</button></div>
+                    <div class="inventoryitem" id="up4"><h3 id="item212">12. no item</h3> <button class="sellbtn" id="sell12" onclick="sellitem(12)">SELL ITEM</button></div>
                 </div>
+            </div>
+        </div>
+
+            <div id="tipsdashboard">
+                <button id="closetips" onclick="closetips()">x</button>
+                <h2>tips</h2>
+                <p>(this is just to make you reach the goal to get a gold faster, it is recommended to follow)</p>
+                <strong>current task: <strong id="task">buy an orange</strong></strong>
             </div>
 
-            <div id="inventory">
-                <div class="iv">
-                    <p id="item1">no item</p>
-                    <p id="item2"></p>
-                    <p id="item3"></p>
-                </div>
-                <div class="iv">
-                    <p id="item4">no item</p>
-                    <p id="item5"></p>
-                    <p id="item6"></p>
-                </div>
-                <div class="iv">
-                    <p id="item7">no item</p>
-                    <p id="item8"></p>
-                    <p id="item9"></p>
-                </div>
+            <div id="goldscreen">
+                <h1>congrats, you have completed this game!</h1>
+                <button>start over</button>
             </div>
+
+            <button id="tipsbutton" onclick="opentips()"><i class="fa-solid fa-lightbulb"></i></button>
 
         <script src="main.js"></script>
     </body>
