@@ -4,7 +4,7 @@ A simple fruit trading game where you buy fruits, resell them for profit, and wo
 
 ## Play the Game
 
-link
+https://fah67425.github.io/juicy-fruit-market/
 
 ## Objective
 
