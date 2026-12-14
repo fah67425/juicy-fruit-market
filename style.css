@@ -345,3 +345,39 @@ header {
     cursor: pointer;
     background: rgb(190, 96, 110);
 }
+
+#challenges {
+    margin-top: 40px;
+    margin-left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    color: beige;
+
+}
+
+#challenges button {
+    width: 110px;
+    font-size: 12px;
+    height: 35px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: green;
+    color: white;
+}
+
+#challenges button:hover {
+    background: black;
+}
+
+#challenges button:disabled {
+    background:grey;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.challenge {
+    display: flex;
+    gap: 30px;
+}

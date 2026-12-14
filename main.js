@@ -16,6 +16,10 @@ let task6started = false;
 let task7started = false;
 let task8started = false;
 let task9started = false;
+let claimed1 = false;
+let claimed2 = false;
+let claimed3 = false;
+let totalsell = 0;
 let slots = [null, null, null, null, null, null, null, null, null]
 
 function openshop() {
@@ -69,6 +73,11 @@ function buyitem(item) {
         totalitem += 1;
         totalapple += 1;
         slots[slot] = "apple";
+
+        if (!claimed1 && totalapple === 3) {
+            document.getElementById("claimapple").disabled = false;
+            claimed1 = true;
+        }
 
         if (task3started && !task4started && totalapple === 4) {
             newtask("sell all the apples");
@@ -184,6 +193,11 @@ function buyitem(item) {
             return;
         }
 
+        if (!claimed2) {
+            document.getElementById("claimwatermelon").disabled = false;
+            claimed2 = true;
+        }
+
         if (task7started && !task8started) {
             newtask("sell the watermelon");
             task8started = true;
@@ -221,12 +235,14 @@ function opentradetab() {
     document.getElementById("landing").style.display = "none";
     document.getElementById("tradeshop").style.display = "block";
     document.body.style.background = "grey";
+    document.getElementById("challenges").style.display = "none";
 }
 
 function closetradetab() {
     document.getElementById("tradeshop").style.display = "none";
     document.getElementById("landing").style.display = "block";
     document.body.style.background = "darkblue";
+    document.getElementById("challenges").style.display = "flex";
 }
 let profile2opened = false;
 
@@ -261,6 +277,7 @@ function sellitem(number) {
 
     if (slots[number - 1] === "apple") {
         slots[number - 1] = null;
+        totalsell += 1;
         totalitem -= 1;
         totalapple -= 1;
         let reward = 20;
@@ -277,6 +294,11 @@ function sellitem(number) {
             task7started = true;
         }
 
+        if (!claimed3 && totalsell >= 4) {
+            claimed3 = true;
+            document.getElementById("claimsell").disabled = false;
+        }
+
         coins += reward;
         updateslot(number);
         updatecoin();
@@ -288,6 +310,7 @@ function sellitem(number) {
 
     else if (slots[number - 1] === "orange") {
         slots[number - 1] = null;
+        totalsell += 1;
         totalitem -= 1;
         let reward = 40;
         if (rewardupgrade) {
@@ -296,6 +319,11 @@ function sellitem(number) {
         if (!task3started && task2started) {
             newtask("buy 4 apples");
             task3started = true;
+        }
+
+        if (!claimed3 && totalsell >= 4) {
+            claimed3 = true;
+            document.getElementById("claimsell").disabled = false;
         }
         coins += reward;
         updateslot(number);
@@ -308,6 +336,7 @@ function sellitem(number) {
 
     else if (slots[number - 1] === "watermelon") {
         slots[number - 1] = null;
+        totalsell += 1;
         totalitem -= 1;
         let reward = 200;
         if (rewardupgrade) {
@@ -316,17 +345,22 @@ function sellitem(number) {
 
         if (task8started && !task9started) {
             task9started = true;
-            newtask("buy another watermelon and sell it untill you reach 1000 coins");
+            newtask("buy another watermelon and sell it untill you reach 1000 coins (recommended to buy upgrade 1 now)");
         }
 
         if (task9started && coins >= 1000) {
             newtask("buy a gold and you finished the game!");
         }
 
+        if (!claimed3 && totalsell >= 4) {
+            claimed3 = true;
+            document.getElementById("claimsell").disabled = false;
+        }
+
         coins += reward;
         updateslot(number);
         updatecoin();
-        document.getElementById("tradeshopmessage").textContent = "traded orange for " + reward + " coins";
+        document.getElementById("tradeshopmessage").textContent = "traded watermelon for " + reward + " coins";
         setTimeout(function() {
             document.getElementById("tradeshopmessage").textContent = "welcome! what would you want to trade?";
         }, 1500);
@@ -360,3 +394,70 @@ function opentips() {
     document.getElementById("tipsdashboard").style.display = "block";
     document.getElementById("tipsbutton").style.display = "none";
 }
+
+
+function resetgame() {
+    document.getElementById("goldscreen").style.display = "none";
+    document.getElementById("rmatgold").style.display = "block";
+    document.getElementById("shop").style.display = "none";
+    document.getElementById("buyupgrade1").disabled = false;
+    document.body.style.background = "darkblue";
+    coins = 25;
+    totalitem = 0;
+    emptyinventory = true;
+    appleowned = false;
+    rewardupgrade = false;
+    totalapple = 0;
+    upgrade2bought = false;
+    task2started = false;
+    task3started = false;
+    task4started = false;
+    task5started = false;
+    task6started = false;
+    task7started = false;
+    task8started = false;
+    task9started = false;
+    claimed1 = false;
+    claimed2 = false;
+    claimed3 = false;
+    totalsell = 0;
+    slots = [null, null, null, null, null, null, null, null, null];
+    newtask("buy an orange");
+    updatecoin();
+    for (let i = 1; i <= 9; i++) {
+        updateslot(i);
+    }
+    document.getElementById("claimapple").textContent = "CLAIM REWARD";
+    document.getElementById("claimwatermelon").textContent = "CLAIM REWARD";
+    document.getElementById("claimsell").textContent = "CLAIM REWARD";
+    document.getElementById("claimapple").disabled = true;
+    document.getElementById("claimwatermelon").disabled = true;
+    document.getElementById("claimsell").disabled = true;
+}
+
+function claimitem(item) {
+    if (item === "apple") {
+        coins += 30;
+        updatecoin();
+        document.getElementById("claimapple").disabled = true;
+        document.getElementById("claimapple").textContent = "claimed";
+    }
+
+    else if (item === "watermelon") {
+        coins += 40;
+        updatecoin();
+        document.getElementById("claimwatermelon").disabled = true;
+        document.getElementById("claimwatermelon").textContent = "claimed";
+    }
+
+    else if (item === "sell") {
+        coins += 40;
+        updatecoin();
+        document.getElementById("claimsell").disabled = true;
+        document.getElementById("claimsell").textContent = "claimed";
+    }
+}
+
+document.getElementById("claimapple").disabled = true;
+document.getElementById("claimwatermelon").disabled = true;
+document.getElementById("claimsell").disabled = true;

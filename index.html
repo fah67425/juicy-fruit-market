@@ -131,6 +131,12 @@
                     <div class="inventoryitem" id="up4"><h3 id="item212">12. no item</h3> <button class="sellbtn" id="sell12" onclick="sellitem(12)">SELL ITEM</button></div>
                 </div>
             </div>
+
+            <div id="challenges">
+                <div class="challenge"><p id="challengeapple">buy 3 apple | reward: 30 coins</p><button id="claimapple" onclick="claimitem('apple')">CLAIM REWARD</button></div>
+                <div class="challenge"><p id="challengesell">sell 4 item | reward: 40 coins</p><button id="claimsell" onclick="claimitem('sell')">CLAIM REWARD</button></div>
+                <div class="challenge"><p id="challengewatermelon">buy a watermelon | reward: 40 coins</p><button id="claimwatermelon" onclick="claimitem('watermelon')">CLAIM REWARD</button> </div>
+            </div>
         </div>
 
             <div id="tipsdashboard">
@@ -142,7 +148,7 @@
 
             <div id="goldscreen">
                 <h1>congrats, you have completed this game!</h1>
-                <button>start over</button>
+                <button onclick="resetgame()">start over</button>
             </div>
 
             <button id="tipsbutton" onclick="opentips()"><i class="fa-solid fa-lightbulb"></i></button>
